@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Process Discovery</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Process Discovery</h1>
+    <a class="navlink" href="/">&larr; Capture</a>
+    <span class="muted">Event log &rarr; traces &rarr; Alpha / Alpha+ / Inductive Miner &rarr; Petri net</span>
+    <span class="counter"><span id="case-count">0</span> traces</span>
+  </header>
+
+  <div class="layout">
+    <!-- Left panel: how to build the log -->
+    <aside class="sidebar">
+      <section>
+        <h2>1. Event log</h2>
+        <select id="log-select" class="full"></select>
+      </section>
+      <section id="case-notion-box">
+        <h2>2. Case notion</h2>
+        <select id="case-notion" class="full"></select>
+        <label><input type="checkbox" id="collapse" checked> Merge repeated activities</label>
+        <p class="muted small">Session = everything between one Start and Stop. Record the
+          same task 3&ndash;4 times to get a log with several traces.</p>
+      </section>
+      <section>
+        <h2>3. One trace or the whole log</h2>
+        <select id="case-select" class="full"></select>
+      </section>
+      <section>
+        <h2>4. Activities</h2>
+        <div class="row-buttons">
+          <button id="acts-all">All</button>
+          <button id="acts-none">None</button>
+        </div>
+        <div id="activity-list" class="activity-list"></div>
+        <p class="muted small">Untick noise (helper programs, unrelated sites) so the model shows your task.</p>
+      </section>
+      <section>
+        <button id="btn-xes" class="full">Export XES (for ProM / PM4Py)</button>
+      </section>
+    </aside>
+
+    <main>
+      <div id="message" class="notice hidden"></div>
+
+      <h2 class="section">Traces <span class="muted small">(each case = one trace, events sorted by time)</span></h2>
+      <div id="legend" class="legend"></div>
+      <div class="two-col">
+        <div>
+          <table class="events compact">
+            <thead><tr><th>Use</th><th>Trace</th><th>Events</th></tr></thead>
+            <tbody id="case-rows"></tbody>
+          </table>
+        </div>
+        <div>
+          <table class="events compact">
+            <thead><tr><th>Variant</th><th>Cases</th></tr></thead>
+            <tbody id="variant-rows"></tbody>
+          </table>
+          <p id="log-notation" class="mono small"></p>
+        </div>
+      </div>
+
+      <h2 class="section">Footprint matrix <span class="muted small">(&gt; directly follows: &rarr; causal, &larr; reverse, || parallel, # choice)</span></h2>
+      <div id="footprint" class="scroll-x"></div>
+
+      <h2 class="section">Discovered models</h2>
+      <div class="tabs">
+        <button class="tab active" data-model="alpha">Alpha</button>
+        <button class="tab" data-model="alpha_plus">Alpha+</button>
+        <button class="tab" data-model="inductive">Inductive Miner</button>
+        <span class="spacer"></span>
+        <label class="small"><input type="checkbox" id="full-names"> Full names on transitions</label>
+      </div>
+      <div id="model-summary" class="model-summary"></div>
+      <div id="net" class="net-box"></div>
+      <pre id="model-steps" class="steps"></pre>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/mining.js"></script>
+</body>
+</html>

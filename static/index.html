@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Process Mining Demo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Top bar: start/stop, status, live counter -->
+  <header class="topbar">
+    <h1>Process Mining Demo</h1>
+    <button id="btn-start" class="big start">&#9654; Start</button>
+    <button id="btn-stop" class="big stop">&#9632; Stop</button>
+    <span id="status-badge" class="badge stopped">STOPPED</span>
+    <span id="started-at" class="muted"></span>
+    <a class="navlink" href="/mining">Process Discovery &rarr;</a>
+    <span class="counter"><span id="live-count">0</span> events</span>
+  </header>
+
+  <div class="layout">
+    <!-- Left panel: settings -->
+    <aside class="sidebar">
+      <section>
+        <h2>Sources</h2>
+        <label><input type="checkbox" data-source="process"> Process (programs start / end)</label>
+        <label><input type="checkbox" data-source="file"> File (watched folders)</label>
+        <label><input type="checkbox" data-source="browser"> Browser (Chrome / Edge visits)</label>
+      </section>
+      <section>
+        <h2>Options</h2>
+        <label><input type="checkbox" id="hide-system"> Hide system processes</label>
+        <p class="muted small">svchost.exe, RuntimeBroker.exe, dllhost.exe, ... are not recorded.</p>
+      </section>
+      <section>
+        <h2>Watched folders</h2>
+        <ul id="folder-list" class="folders"></ul>
+        <div class="add-folder">
+          <input id="folder-input" type="text" placeholder="C:\Users\...\MyFolder">
+          <button id="btn-add-folder">Add</button>
+        </div>
+        <p id="settings-msg" class="small"></p>
+      </section>
+      <section>
+        <h2>Browser check</h2>
+        <div id="browser-info" class="small muted">Not running.</div>
+      </section>
+      <section class="privacy small muted">
+        Only records: process start/end, file changes in the folders above, and
+        browser history visits. No keystrokes, screenshots, clipboard, passwords,
+        cookies or form data.
+      </section>
+    </aside>
+
+    <main>
+      <!-- Stats cards -->
+      <div class="cards">
+        <div class="card"><div class="num" id="stat-total">0</div><div>Total events</div></div>
+        <div class="card process"><div class="num" id="stat-process">0</div><div>Process</div></div>
+        <div class="card file"><div class="num" id="stat-file">0</div><div>File</div></div>
+        <div class="card browser"><div class="num" id="stat-browser">0</div><div>Browser</div></div>
+        <div class="card"><div class="num" id="stat-5min">0</div><div>Last 5 minutes</div></div>
+      </div>
+
+      <!-- Filters and actions -->
+      <div class="filters">
+        <select id="f-source">
+          <option value="">All sources</option>
+          <option value="process">process</option>
+          <option value="file">file</option>
+          <option value="browser">browser</option>
+        </select>
+        <select id="f-activity"><option value="">All activities</option></select>
+        <input id="f-text" type="search" placeholder="Search text...">
+        <label class="small">From <input id="f-since" type="datetime-local"></label>
+        <label class="small">To <input id="f-until" type="datetime-local"></label>
+        <button id="btn-reset">Reset</button>
+        <span class="spacer"></span>
+        <button id="btn-export">Export CSV</button>
+        <button id="btn-clear" class="danger">Clear log</button>
+      </div>
+
+      <!-- Event table -->
+      <table class="events">
+        <thead>
+          <tr><th>Timestamp</th><th>Source</th><th>Activity</th><th>Case</th><th>Details</th></tr>
+        </thead>
+        <tbody id="event-rows"></tbody>
+      </table>
+      <div class="pager">
+        <button id="btn-prev">&larr; Newer</button>
+        <span id="page-info" class="muted"></span>
+        <button id="btn-next">Older &rarr;</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Side panel with every field of one event -->
+  <aside id="detail-panel" class="detail hidden">
+    <div class="detail-head">
+      <h2>Event detail</h2>
+      <button id="btn-close-detail" aria-label="Close">&times;</button>
+    </div>
+    <table id="detail-table"></table>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
